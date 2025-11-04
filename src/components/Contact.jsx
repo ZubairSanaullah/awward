@@ -6,6 +6,12 @@ import Button from "./Button";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// ✅ Import images from assets
+import contact1 from "../assets/img/contact-1.webp";
+import contact2 from "../assets/img/contact-2.webp";
+import swordmanPartial from "../assets/img/swordman-partial.webp";
+import swordmanFull from "../assets/img/swordman.webp";
+
 const ImageClipBox = ({ src, clipClass, alt }) => (
   <div className={clipClass}>
     <img src={src} alt={alt} className="w-full h-auto object-contain" />
@@ -69,12 +75,12 @@ const Contact = () => {
         >
           <div className="relative h-full w-72 lg:w-96">
             <ImageClipBox
-              src="/img/contact-1.webp"
+              src={contact1}
               clipClass="contact-clip-path-1 absolute top-0 left-0"
               alt="contact background 1"
             />
             <ImageClipBox
-              src="/img/contact-2.webp"
+              src={contact2}
               clipClass="contact-clip-path-2 absolute bottom-0 left-0 translate-y-20 lg:translate-y-40"
               alt="contact background 2"
             />
@@ -88,12 +94,12 @@ const Contact = () => {
         >
           <div className="relative w-60 md:w-72 lg:w-80">
             <ImageClipBox
-              src="/img/swordman-partial.webp"
+              src={swordmanPartial}
               clipClass="absolute md:scale-125"
               alt="swordman partial"
             />
             <ImageClipBox
-              src="/img/swordman.webp"
+              src={swordmanFull}
               clipClass="sword-man-clip-path md:scale-125"
               alt="swordman"
             />

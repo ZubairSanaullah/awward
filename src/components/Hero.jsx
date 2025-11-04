@@ -1,41 +1,44 @@
 import React, { useRef, useState } from 'react'
-import Button from './Button';
-import { ScrollTrigger } from 'gsap/all';
-import { TiLocationArrow } from 'react-icons/ti';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
+import Button from './Button'
+import { TiLocationArrow } from 'react-icons/ti'
+import gsap from 'gsap'
+import { useGSAP } from '@gsap/react'
+import { ScrollTrigger } from 'gsap/all'
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger)
+
+// ✅ Import videos from assets
+import hero1 from '../assets/videos/hero-1.mp4'
+import hero2 from '../assets/videos/hero-2.mp4'
+import hero3 from '../assets/videos/hero-3.mp4'
+import hero4 from '../assets/videos/hero-4.mp4'
 
 const Hero = () => {
-  const [currentIndex, setCurrentIndex] = useState(1);
-  const [hasClicked, setHasClicked] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+  const [currentIndex, setCurrentIndex] = useState(1)
+  const [hasClicked, setHasClicked] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
 
-  const totalVideos = 4;
-  const nextVideoRef = useRef(null);
+  const totalVideos = 4
+  const nextVideoRef = useRef(null)
 
-  // Calculate next video (wrap around after 4)
-  const upcomingVideoIndex = currentIndex === totalVideos ? 1 : currentIndex + 1;
+  const upcomingVideoIndex = currentIndex === totalVideos ? 1 : currentIndex + 1
 
-  // Hide loader once the first video loads
   const handleMainVideoLoad = () => {
-    setIsLoading(false);
-  };
+    setIsLoading(false)
+  }
 
   const handleMiniVdClick = () => {
-    setHasClicked(true);
-    setCurrentIndex((prevIndex) => (prevIndex >= totalVideos ? 1 : prevIndex + 1));
-  };
+    setHasClicked(true)
+    setCurrentIndex((prevIndex) => (prevIndex >= totalVideos ? 1 : prevIndex + 1))
+  }
 
-  // GSAP animation for video transitions
   useGSAP(() => {
     if (hasClicked) {
       gsap.to('#next-video', {
         visibility: 'visible',
         opacity: 0,
         backgroundColor: 'black',
-      });
+      })
 
       gsap.to('#next-video', {
         opacity: 1,
@@ -46,29 +49,28 @@ const Hero = () => {
         duration: 1,
         ease: 'power1.inOut',
         onStart: () => {
-            const video = nextVideoRef.current;
-            if (video) {
-                video.currentTime = 0;
-                video.play().catch(() => {});
-            }
+          const video = nextVideoRef.current
+          if (video) {
+            video.currentTime = 0
+            video.play().catch(() => {})
+          }
         },
-      });
+      })
 
       gsap.from('#current-video', {
         transformOrigin: 'center center',
         opacity: 0,
         duration: 1,
         ease: 'power1.inOut',
-      });
+      })
     }
-  }, { dependencies: [currentIndex], revertOnUpdate: true });
+  }, { dependencies: [currentIndex], revertOnUpdate: true })
 
-  // Scroll-based clipPath animation
   useGSAP(() => {
     gsap.set('#video-frame', {
       clipPath: 'polygon(14% 0%, 72% 0%, 90% 90%, 0% 100%)',
       borderRadius: '0 0 40% 10%',
-    });
+    })
 
     gsap.from('#video-frame', {
       clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
@@ -80,10 +82,23 @@ const Hero = () => {
         end: 'bottom center',
         scrub: true,
       },
-    });
-  });
+    })
+  })
 
-  const getVideoSrc = (index) => `videos/hero-${index}.mp4`;
+  const getVideoSrc = (index) => {
+    switch (index) {
+      case 1:
+        return hero1
+      case 2:
+        return hero2
+      case 3:
+        return hero3
+      case 4:
+        return hero4
+      default:
+        return hero1
+    }
+  }
 
   return (
     <div className="relative h-dvh w-screen overflow-x-hidden">
@@ -97,7 +112,10 @@ const Hero = () => {
         </div>
       )}
 
-      <div id="video-frame" className="relative z-10 h-dvh w-screen overflow-hidden rounded-lg bg-blue-75">
+      <div
+        id="video-frame"
+        className="relative z-10 h-dvh w-screen overflow-hidden rounded-lg bg-blue-75"
+      >
         <div>
           {/* Small clickable video preview */}
           <div className="mask-clip-path absolute-center absolute z-50 size-64 cursor-pointer overflow-hidden rounded-lg">
@@ -132,7 +150,7 @@ const Hero = () => {
             loop
             muted
             className="absolute left-0 top-0 size-full object-cover object-center"
-            onLoadedData={handleMainVideoLoad} // ✅ Loader hides once this fires
+            onLoadedData={handleMainVideoLoad}
           />
         </div>
 
@@ -162,7 +180,7 @@ const Hero = () => {
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default Hero;
+export default Hero

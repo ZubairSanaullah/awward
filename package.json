@@ -1,6 +1,6 @@
 {
   "name": "awward",
-  "homepage": "https://ZubairSanaullah.github.io/awwward/",
+  "homepage": "https://ZubairSanaullah.github.io/awwwards/",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist" 
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

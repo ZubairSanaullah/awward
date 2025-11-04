@@ -4,6 +4,9 @@ import AnimatedTitle from './AnimatedTitle'
 import RoundedCorners from './RoundedCorner'
 import Button from './Button'
 
+// ✅ Import the entrance image
+import entranceImg from '../assets/img/entrance.webp'
+
 const Story = () => {
   const frameRef = useRef(null)
   const lightRef = useRef(null)
@@ -123,8 +126,8 @@ const Story = () => {
               <div className="story-img-content perspective-1000 relative">
                 {/* 🌌 Image */}
                 <img
-                  ref={frameRef}
-                  src="/img/entrance.webp"
+                  ref={frameRef}               // ✅ ref stays here
+                  src={entranceImg}            // ✅ imported image
                   alt="entrance"
                   className="object-contain will-change-transform touch-none select-none transition-transform duration-300"
                   onMouseMove={handleMouseMove}

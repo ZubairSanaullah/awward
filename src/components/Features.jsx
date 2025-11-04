@@ -14,7 +14,6 @@ const BentoTilt = ({ children, className = '' }) => {
     const relativeX = (e.clientX - left) / width;
     const relativeY = (e.clientY - top) / height;
 
-    // smoother tilt range (adjusted)
     const tiltX = (relativeX - 0.5) * 10;
     const tiltY = (relativeY - 0.5) * -10;
 
@@ -23,7 +22,6 @@ const BentoTilt = ({ children, className = '' }) => {
   };
 
   const handleMouseLeave = () => {
-    // smoothly reset tilt
     setTransformStyle('perspective(800px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)');
   };
 
@@ -65,12 +63,18 @@ const BentoCard = ({ src, title, desc }) => {
 };
 
 /* ======= Features Section ======= */
+// ✅ Updated media sources to src/assets/videos
+import feature1 from '../assets/videos/feature-1.mp4'
+import feature2 from '../assets/videos/feature-2.mp4'
+import feature3 from '../assets/videos/feature-3.mp4'
+import feature4 from '../assets/videos/feature-4.mp4'
+import feature5 from '../assets/videos/feature-5.mp4'
+
 const Features = () => {
   return (
     <section className='bg-black pb-52'>
       <div className='container mx-auto px-3 md:px-10'>
         
-        {/* Header text */}
         <div className='px-5 py-32'>
           <p className='font-circular-web text-lg text-blue-50'>
             Into the metaverse of the future
@@ -81,20 +85,18 @@ const Features = () => {
           </p>
         </div>
 
-        {/* Top Large Card */}
         <BentoTilt className='border-hsla relative mb-7 h-96 w-full overflow-hidden rounded-md md:h-[65vh]'>
           <BentoCard 
-            src='videos/feature-1.mp4'
+            src={feature1}
             title={<>radi<b>a</b>ly</>}
             desc='A cross-platform metaverse for the future of creativity. Turn your activity into a unique digital work of art.'
           />
         </BentoTilt>
 
-        {/* 3-Card Grid (Genuine / Novelent / Azulo) */}
         <div className='grid grid-cols-1 gap-7 md:grid-cols-3 md:h-[70vh]'>
           <BentoTilt>
             <BentoCard
-              src='videos/feature-2.mp4'
+              src={feature2}
               title={<><b>g</b>en<b>u</b>ine</>}
               desc="An anime and gaming-inspired NFT collection - IP owned by you."
             />
@@ -102,7 +104,7 @@ const Features = () => {
 
           <BentoTilt>
             <BentoCard
-              src='videos/feature-3.mp4'
+              src={feature3}
               title={<>n<b>o</b>ve<b>l</b>ent</>}
               desc="A gamified social hub, where you can socialize, play games, and collect NFTs."
             />
@@ -110,14 +112,13 @@ const Features = () => {
 
           <BentoTilt>
             <BentoCard
-              src='videos/feature-4.mp4'
+              src={feature4}
               title={<>az<b>u</b>l<b>o</b></>}
               desc="A cross-world AI agent that can help you navigate the metaverse and elevate your experience."
             />
           </BentoTilt>
         </div>
 
-        {/* Bottom Section */}
         <div className='mt-7 grid grid-cols-1 gap-7 md:grid-cols-2 md:h-[65vh]'>
           <BentoTilt>
             <div className='flex size-full flex-col justify-between bg-violet-600 p-5 rounded-md'>
@@ -130,7 +131,7 @@ const Features = () => {
 
           <BentoTilt>
             <video 
-              src='videos/feature-5.mp4'
+              src={feature5}
               loop
               muted
               autoPlay
